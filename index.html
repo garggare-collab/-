@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>클릭 카운터</title>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f4f6fa;
+      font-family: system-ui, sans-serif;
+    }
+
+    main {
+      text-align: center;
+    }
+
+    label {
+      color: #334155;
+    }
+
+    output {
+      display: block;
+      margin: 0.25rem 0 1rem;
+      color: #0f172a;
+      font-size: 4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      padding: 0.75rem 1.25rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: #1d4ed8;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <label for="count">클릭 횟수</label>
+    <output id="count" aria-atomic="true">0</output>
+    <button id="increment" type="button">1 더하기</button>
+  </main>
+  <script>
+    const countOutput = document.querySelector('#count');
+    const incrementButton = document.querySelector('#increment');
+    let count = 0;
+
+    incrementButton.addEventListener('click', () => {
+      count += 1;
+      countOutput.textContent = String(count);
+    });
+  </script>
+</body>
+</html>
